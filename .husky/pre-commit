@@ -1,0 +1,4 @@
+#!/bin/sh
+echo "🤖 Running AI Code Review (Pre-commit)..."
+git diff --cached | node scripts/ai-review.js
+

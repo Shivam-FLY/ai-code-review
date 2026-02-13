@@ -1,0 +1,16 @@
+{
+  "name": "ai-review-demo",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "scripts": {
+    "prepare": "husky install",
+    "ai:review": "git diff main | node scripts/ai-review.js"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "dotenv": "^17.3.1"
+  }
+}
