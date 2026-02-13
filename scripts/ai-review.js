@@ -1,6 +1,6 @@
 import fs from "fs";
 import axios from "axios";
-require("dotenv").config();
+import "dotenv/config";
 
 const diff = fs.readFileSync(0, "utf-8");
 
@@ -26,18 +26,23 @@ Diff:
 ${diff}
 `;
 
-const response = await axios.post(
-  "https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent",
-  {
-    contents: [{ parts: [{ text: prompt }] }]
-  },
-  {
-    params: { key: process.env.GEMINI_API_KEY }
-  }
-);
+try {
+  const response = await axios.post(
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
+    {
+      contents: [{ parts: [{ text: prompt }] }]
+    },
+    {
+      params: { key: process.env.GEMINI_API_KEY }
+    }
+  );
 
-const feedback =
-  response.data.candidates?.[0]?.content?.parts?.[0]?.text;
+  const feedback =
+    response.data.candidates?.[0]?.content?.parts?.[0]?.text;
 
-console.log("\n🤖 AI Review Feedback:\n");
-console.log(feedback || "No feedback generated");
+  console.log("\n🤖 AI Review Feedback:\n");
+  console.log(feedback || "No feedback generated");
+} catch (error) {
+  console.error("Error during AI review:", error.response?.data || error.message);
+  process.exit(1);
+}

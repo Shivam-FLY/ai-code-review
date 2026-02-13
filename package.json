@@ -1,7 +1,7 @@
 {
   "name": "ai-review-demo",
   "version": "1.0.0",
-  "type": "commonjs",
+  "type": "module",
   "scripts": {
     "prepare": "husky install",
     "ai:review": "git diff main | node scripts/ai-review.js"
